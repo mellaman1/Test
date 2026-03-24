@@ -1,0 +1,2187 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>test para que Christopher apruebe</title>
+  <style>
+    :root{
+      --bg:#f4f7fb;
+      --card:#ffffff;
+      --primary:#b71c1c;
+      --primary-dark:#7f0000;
+      --blue:#0d47a1;
+      --green:#2e7d32;
+      --yellow:#f9a825;
+      --text:#1f2937;
+      --muted:#6b7280;
+      --border:#d9e3f0;
+      --wrong:#c62828;
+      --right:#2e7d32;
+      --shadow:0 14px 34px rgba(0,0,0,.08);
+      --radius:18px;
+    }
+
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family:Inter,Segoe UI,Arial,sans-serif;
+      background:linear-gradient(180deg,#f8fbff 0%, #eef4fb 100%);
+      color:var(--text);
+    }
+
+    .container{
+      max-width:1200px;
+      margin:0 auto;
+      padding:24px;
+    }
+
+    header{
+      background:linear-gradient(135deg,#0d47a1,#1565c0 55%, #b71c1c);
+      color:#fff;
+      border-radius:24px;
+      padding:28px;
+      box-shadow:var(--shadow);
+      margin-bottom:24px;
+    }
+
+    header h1{
+      margin:0 0 8px;
+      font-size:2rem;
+    }
+
+    header p{
+      margin:0;
+      line-height:1.6;
+      opacity:.96;
+    }
+
+    .grid{
+      display:grid;
+      grid-template-columns:360px 1fr;
+      gap:18px;
+      align-items:start;
+    }
+
+    @media (max-width: 980px){
+      .grid{grid-template-columns:1fr}
+    }
+
+    .card{
+      background:var(--card);
+      border:1px solid var(--border);
+      border-radius:var(--radius);
+      padding:20px;
+      box-shadow:var(--shadow);
+    }
+
+    h2,h3{margin-top:0}
+
+    label{
+      display:block;
+      font-weight:700;
+      margin-bottom:8px;
+    }
+
+    input, button, select{
+      width:100%;
+      padding:12px 14px;
+      border-radius:12px;
+      border:1px solid #c8d5e6;
+      font-size:1rem;
+    }
+
+    button{
+      border:none;
+      background:var(--primary);
+      color:#fff;
+      font-weight:800;
+      cursor:pointer;
+      transition:.2s ease;
+    }
+
+    button:hover{
+      background:var(--primary-dark);
+      transform:translateY(-1px);
+    }
+
+    button.secondary{
+      background:var(--blue);
+    }
+
+    button.secondary:hover{
+      background:#0a3984;
+    }
+
+    button.ghost{
+      background:#eef5ff;
+      color:#133763;
+      border:1px solid #c8d8f0;
+    }
+
+    button.ghost:hover{
+      background:#dfeeff;
+    }
+
+    .stack{
+      display:grid;
+      gap:10px;
+    }
+
+    .muted{
+      color:var(--muted);
+      line-height:1.55;
+    }
+
+    .stats{
+      display:grid;
+      grid-template-columns:repeat(5,1fr);
+      gap:12px;
+      margin-bottom:18px;
+    }
+
+    @media (max-width: 820px){
+      .stats{grid-template-columns:repeat(2,1fr)}
+    }
+
+    @media (max-width: 520px){
+      .stats{grid-template-columns:1fr}
+    }
+
+    .pill{
+      background:#f5f8fc;
+      border:1px solid var(--border);
+      border-radius:14px;
+      padding:14px;
+      text-align:center;
+      font-weight:800;
+    }
+
+    .question-box{
+      border:1px solid #d9e5f4;
+      background:#f9fbfe;
+      border-radius:18px;
+      padding:20px;
+    }
+
+    .meta{
+      display:flex;
+      flex-wrap:wrap;
+      gap:8px;
+      margin-bottom:14px;
+    }
+
+    .tag{
+      display:inline-block;
+      background:#e9f1ff;
+      color:#18457c;
+      padding:6px 10px;
+      border-radius:999px;
+      font-size:.9rem;
+      font-weight:700;
+    }
+
+    .tag.page{
+      background:#fff7e0;
+      color:#8b5e00;
+    }
+
+    .question-title{
+      font-size:1.14rem;
+      line-height:1.6;
+      margin-bottom:16px;
+      font-weight:800;
+    }
+
+    .options{
+      display:grid;
+      gap:10px;
+    }
+
+    .option-btn{
+      width:100%;
+      text-align:left;
+      background:#fff;
+      color:var(--text);
+      border:1px solid #cfd8e3;
+      font-weight:700;
+    }
+
+    .option-btn:hover{
+      background:#eef5ff;
+      color:var(--text);
+    }
+
+    .option-btn.correct{
+      background:#e8f5e9;
+      border:2px solid var(--right);
+      color:var(--right);
+    }
+
+    .option-btn.wrong{
+      background:#ffebee;
+      border:2px solid var(--wrong);
+      color:var(--wrong);
+    }
+
+    .feedback{
+      margin-top:16px;
+      padding:16px;
+      border-radius:14px;
+      line-height:1.6;
+      border:1px solid #d7e4f3;
+      background:#fff;
+      display:none;
+    }
+
+    .feedback.ok{
+      border-color:#b9dfbc;
+      background:#f1fbf2;
+    }
+
+    .feedback.bad{
+      border-color:#f0b7bd;
+      background:#fff3f4;
+    }
+
+    .controls{
+      display:flex;
+      gap:10px;
+      margin-top:14px;
+    }
+
+    .controls button{
+      flex:1;
+    }
+
+    .hidden{display:none}
+
+    .progress{
+      height:14px;
+      background:#edf2f8;
+      border-radius:999px;
+      overflow:hidden;
+      margin-bottom:18px;
+      border:1px solid #dce6f2;
+    }
+
+    .progress > div{
+      height:100%;
+      width:0%;
+      background:linear-gradient(90deg,#1565c0,#42a5f5);
+      transition:width .3s ease;
+    }
+
+    .ranking-item{
+      border:1px solid #dfe8f3;
+      border-radius:14px;
+      padding:12px;
+      background:#fafcff;
+      margin-bottom:10px;
+      line-height:1.5;
+    }
+
+    .final-box{
+      margin-top:18px;
+      padding:18px;
+      border:1px solid #e5d39a;
+      background:#fff9e6;
+      border-radius:18px;
+      line-height:1.6;
+    }
+
+    .small{
+      font-size:.92rem;
+    }
+
+    .success{
+      color:var(--right);
+      font-weight:800;
+    }
+
+    .danger{
+      color:var(--wrong);
+      font-weight:800;
+    }
+
+    .warning{
+      color:#9a6700;
+      font-weight:800;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>test para que Christopher apruebe</h1>
+      <p>80 preguntas sobre el Libro para la Conducción en Chile Clase B. Cada pregunta muestra capítulo y página de referencia, corrige en tiempo real y registra el tiempo total del intento.</p>
+    </header>
+
+    <section class="grid">
+      <aside class="card">
+        <h2>Iniciar</h2>
+        <label for="player">Nombre del jugador</label>
+        <input id="player" type="text" placeholder="Escribe el nombre" />
+
+        <div class="stack" style="margin-top:14px;">
+          <button id="startBtn">Comenzar test</button>
+          <button id="shuffleBtn" class="secondary" type="button">Activar / desactivar orden aleatorio</button>
+          <button id="resetBtn" class="ghost" type="button">Borrar historial local</button>
+        </div>
+
+        <p class="muted small" style="margin-top:14px;">
+          El historial se guarda en este navegador. Cada partida registra nombre, puntaje, porcentaje y tiempo total.
+        </p>
+
+        <hr style="border:none;border-top:1px solid #e3ebf3;margin:18px 0;">
+
+        <h3>Resumen del test</h3>
+        <ul class="muted small" style="padding-left:18px; margin:0;">
+          <li>80 preguntas de alternativa.</li>
+          <li>Corrección inmediata después de responder.</li>
+          <li>Se muestra capítulo y página de referencia.</li>
+          <li>Cronómetro durante toda la prueba.</li>
+          <li>Resultado final con porcentaje.</li>
+        </ul>
+
+        <hr style="border:none;border-top:1px solid #e3ebf3;margin:18px 0;">
+
+        <h3>Historial local</h3>
+        <div id="savedResults" class="muted small">Aún no hay resultados guardados.</div>
+      </aside>
+
+      <main class="card">
+        <div class="stats">
+          <div class="pill">Pregunta<br><span id="currentIndex">0</span>/<span id="totalQuestions">80</span></div>
+          <div class="pill">Correctas<br><span id="score">0</span></div>
+          <div class="pill">Incorrectas<br><span id="wrong">0</span></div>
+          <div class="pill">Jugador<br><span id="playerNameLabel">—</span></div>
+          <div class="pill">Tiempo<br><span id="timer">00:00</span></div>
+        </div>
+
+        <div class="progress"><div id="progressBar"></div></div>
+
+        <section id="gameSection" class="hidden">
+          <div class="question-box">
+            <div class="meta">
+              <span id="chapterTag" class="tag">Capítulo</span>
+              <span id="pageTag" class="tag page">Página</span>
+            </div>
+
+            <div id="questionText" class="question-title"></div>
+            <div id="options" class="options"></div>
+
+            <div id="feedback" class="feedback"></div>
+
+            <div class="controls">
+              <button id="nextBtn" class="secondary hidden" type="button">Siguiente pregunta</button>
+            </div>
+          </div>
+
+          <div id="finalResult" class="final-box hidden"></div>
+        </section>
+
+        <section id="introBox">
+          <h2>Listo para empezar</h2>
+          <p class="muted">
+            Escribe el nombre del jugador y pulsa “Comenzar test”. Al responder cada pregunta aparecerá inmediatamente si estuvo correcta o incorrecta, junto con una explicación breve y la referencia del libro.
+          </p>
+        </section>
+      </main>
+    </section>
+  </div>
+
+  <script>
+    const masterQuestions = [
+      {
+        chapter: "Capítulo 1: Los siniestros de tránsito",
+        page: 6,
+        question: "¿Por qué el libro recomienda usar el término “siniestro” en vez de “accidente” de tránsito?",
+        options: [
+          "Porque suena más técnico pero significa lo mismo",
+          "Porque destaca que no es un hecho puramente casual o impredecible",
+          "Porque solo se aplica a choques en carretera",
+          "Porque la ley prohíbe la palabra accidente"
+        ],
+        answer: 1,
+        explanation: "El libro explica que “accidente” sugiere un hecho casual e impredecible, mientras que “siniestro” releva la responsabilidad y los efectos negativos."
+      },
+      {
+        chapter: "Capítulo 1: Los siniestros de tránsito",
+        page: 6,
+        question: "Según el libro, los siniestros de tránsito tienen poco de:",
+        options: [
+          "Azarosos o impredecibles",
+          "Costosos y graves",
+          "Evitables y prevenibles",
+          "Sociales y colectivos"
+        ],
+        answer: 0,
+        explanation: "El texto afirma que los siniestros tienen poco de azarosos o impredecibles y que se pueden estudiar sus factores de riesgo."
+      },
+      {
+        chapter: "Capítulo 1: Los siniestros de tránsito",
+        page: 6,
+        question: "¿Qué idea subraya el libro al hablar de la conducción y el uso del cinturón o el alcohol?",
+        options: [
+          "Que son decisiones puramente privadas",
+          "Que la conducción implica responsabilidad colectiva",
+          "Que solo afectan a quien conduce",
+          "Que no tienen relación con la seguridad vial"
+        ],
+        answer: 1,
+        explanation: "El libro remarca que la conducción implica responsabilidad colectiva, porque las consecuencias afectan a toda la sociedad."
+      },
+      {
+        chapter: "Capítulo 1: Los siniestros de tránsito",
+        page: 6,
+        question: "¿Cuántas personas fallecen cada día en el mundo por siniestros de tránsito, según el libro?",
+        options: [
+          "Más de 300",
+          "Más de 1.000",
+          "Más de 3.000",
+          "Más de 10.000"
+        ],
+        answer: 2,
+        explanation: "El libro indica que más de 3.000 personas fallecen cada día en el mundo por esta causa."
+      },
+      {
+        chapter: "Capítulo 1: Los siniestros de tránsito",
+        page: 6,
+        question: "¿Cómo califica la OMS la situación de las personas involucradas en siniestros de tránsito?",
+        options: [
+          "Como un problema menor de transporte",
+          "Como un problema prioritario de salud pública",
+          "Como una dificultad exclusivamente urbana",
+          "Como un fenómeno imposible de prevenir"
+        ],
+        answer: 1,
+        explanation: "El libro señala que la OMS considera este tema un problema prioritario de salud pública."
+      },
+      {
+        chapter: "Capítulo 1: Los siniestros de tránsito",
+        page: 7,
+        question: "¿Qué proporción del PIB de Chile alcanzarían los costos de los siniestros de tránsito, según el texto?",
+        options: [
+          "0,2%",
+          "1%",
+          "2%",
+          "5%"
+        ],
+        answer: 2,
+        explanation: "El material estima que en Chile los costos de los siniestros alcanzan el 2% del PIB."
+      },
+      {
+        chapter: "Capítulo 1: Los siniestros de tránsito",
+        page: 7,
+        question: "¿Cuál de los siguientes se menciona como un tipo de costo de los siniestros de tránsito?",
+        options: [
+          "Solo costos materiales",
+          "Solo costos médicos",
+          "Solo costos legales",
+          "Costos materiales, humanos, administrativos y de salud"
+        ],
+        answer: 3,
+        explanation: "El cuadro del libro enumera costos materiales, humanos, administrativos y de salud."
+      },
+      {
+        chapter: "Capítulo 1: Los siniestros de tránsito",
+        page: 8,
+        question: "¿Cuántos siniestros se registran anualmente en Chile, según el promedio citado en el libro?",
+        options: [
+          "Más de 20.000",
+          "Más de 50.000",
+          "Más de 82.000",
+          "Más de 120.000"
+        ],
+        answer: 2,
+        explanation: "El libro habla de más de 82.000 siniestros al año en Chile."
+      },
+      {
+        chapter: "Capítulo 1: Los siniestros de tránsito",
+        page: 8,
+        question: "Como consecuencia de esos siniestros, ¿cuántas personas fallecen aproximadamente al año en Chile?",
+        options: [
+          "Aproximadamente 600",
+          "Aproximadamente 1.600",
+          "Aproximadamente 3.600",
+          "Aproximadamente 8.200"
+        ],
+        answer: 1,
+        explanation: "El libro señala que fallecen alrededor de 1.600 personas al año."
+      },
+      {
+        chapter: "Capítulo 1: Los siniestros de tránsito",
+        page: 8,
+        question: "¿Qué porcentaje aproximado de los siniestros ocurre en zonas urbanas?",
+        options: [
+          "20%",
+          "35%",
+          "50%",
+          "80%"
+        ],
+        answer: 3,
+        explanation: "El texto indica que cerca del 80% de los siniestros se produce en vías o áreas urbanas."
+      },
+      {
+        chapter: "Capítulo 1: Los siniestros de tránsito",
+        page: 8,
+        question: "¿Qué ocurre con la probabilidad de muerte de un peatón si la velocidad del vehículo aumenta de 30 a 50 km/h?",
+        options: [
+          "Se reduce a la mitad",
+          "Se mantiene igual",
+          "Se multiplica por ocho",
+          "Se duplica"
+        ],
+        answer: 2,
+        explanation: "El libro indica expresamente que la probabilidad se multiplica por ocho."
+      },
+      {
+        chapter: "Capítulo 1: Los siniestros de tránsito",
+        page: 8,
+        question: "¿Qué señala el texto sobre la falla humana en los siniestros de tránsito?",
+        options: [
+          "Está presente en menos del 20%",
+          "Está presente en más del 90%",
+          "Solo influye en zonas rurales",
+          "No tiene relación con la edad"
+        ],
+        answer: 1,
+        explanation: "Las estadísticas citadas por el libro indican que la falla humana está presente en más del 90% de los siniestros."
+      },
+      {
+        chapter: "Capítulo 1: Los siniestros de tránsito",
+        page: 9,
+        question: "¿Desde qué año la Política Nacional de Seguridad de Tránsito se alinea con el enfoque de Sistema Seguro?",
+        options: [
+          "1993",
+          "2005",
+          "2010",
+          "2017"
+        ],
+        answer: 3,
+        explanation: "El libro explica que desde 2017 la política nacional se alinea con el enfoque de Sistema Seguro."
+      },
+      {
+        chapter: "Capítulo 1: Los siniestros de tránsito",
+        page: 9,
+        question: "¿Qué principio ético establece el enfoque de Sistema Seguro?",
+        options: [
+          "Que los errores humanos son inevitables y por eso no hay solución",
+          "Que las muertes y lesiones graves en el tránsito son inaceptables",
+          "Que la seguridad depende solo de la experiencia de quien conduce",
+          "Que las infracciones leves son irrelevantes"
+        ],
+        answer: 1,
+        explanation: "El texto indica que el Sistema Seguro parte de que las muertes y lesiones graves son inaceptables."
+      },
+      {
+        chapter: "Capítulo 1: Los siniestros de tránsito",
+        page: 9,
+        question: "¿Cómo se conoce mundialmente el enfoque de Sistema Seguro?",
+        options: [
+          "Ruta total",
+          "Control cero",
+          "Visión Cero",
+          "Conducción Azul"
+        ],
+        answer: 2,
+        explanation: "El libro señala que este enfoque es conocido como Visión Cero."
+      },
+      {
+        chapter: "Capítulo 1: Los siniestros de tránsito",
+        page: 9,
+        question: "Según el libro, ¿qué asume el Sistema Seguro sobre los seres humanos?",
+        options: [
+          "Que nunca cometen errores",
+          "Que los errores se eliminan solo con multas",
+          "Que cometen errores y el sistema debe proteger frente a ellos",
+          "Que la infraestructura importa poco"
+        ],
+        answer: 2,
+        explanation: "El enfoque cambia el paradigma y asume que las personas cometen errores, por lo que el sistema debe estar diseñado para reducir el daño."
+      },
+
+      {
+        chapter: "Capítulo 2: Los principios de la conducción",
+        page: 11,
+        question: "¿Qué instrumento del panel muestra la cantidad de revoluciones del motor?",
+        options: [
+          "Velocímetro",
+          "Tacómetro",
+          "Odómetro",
+          "Indicador de combustible"
+        ],
+        answer: 1,
+        explanation: "El tacómetro muestra las revoluciones del motor por minuto."
+      },
+      {
+        chapter: "Capítulo 2: Los principios de la conducción",
+        page: 11,
+        question: "¿Qué indica un testigo rojo en el panel de instrumentos?",
+        options: [
+          "Puesta en funcionamiento",
+          "Posible problema menor",
+          "Atención inmediata o avería grave",
+          "Ahorro de combustible"
+        ],
+        answer: 2,
+        explanation: "Los testigos rojos informan atención inmediata y avería grave."
+      },
+      {
+        chapter: "Capítulo 2: Los principios de la conducción",
+        page: 11,
+        question: "¿Qué función cumple el panel de instrumentos según el libro?",
+        options: [
+          "Solo decorar el tablero",
+          "Alertar sobre el estado de sistemas principales del vehículo",
+          "Medir la calidad del pavimento",
+          "Reemplazar la revisión mecánica"
+        ],
+        answer: 1,
+        explanation: "El panel de instrumentos es el medio de comunicación que alerta sobre el estado de los sistemas principales."
+      },
+      {
+        chapter: "Capítulo 2: Los principios de la conducción",
+        page: 12,
+        question: "¿Qué función principal tiene el sistema de lubricación?",
+        options: [
+          "Enfriar el radiador",
+          "Distribuir aceite a las partes móviles del motor",
+          "Cargar la batería",
+          "Eliminar gases tóxicos"
+        ],
+        answer: 1,
+        explanation: "El sistema de lubricación distribuye aceite para reducir desgaste y fricción."
+      },
+      {
+        chapter: "Capítulo 2: Los principios de la conducción",
+        page: 12,
+        question: "Si se enciende la luz de presión de aceite, ¿qué debes hacer?",
+        options: [
+          "Seguir conduciendo hasta llegar a casa",
+          "Acelerar para lubricar más rápido",
+          "Detener el motor de inmediato",
+          "Apagar solo las luces"
+        ],
+        answer: 2,
+        explanation: "El libro indica que debes detener el motor de inmediato para evitar averías graves."
+      },
+      {
+        chapter: "Capítulo 2: Los principios de la conducción",
+        page: 12,
+        question: "¿Qué produce el alternador en el sistema eléctrico?",
+        options: [
+          "Agua destilada",
+          "Energía eléctrica",
+          "Presión de aceite",
+          "Gas de escape"
+        ],
+        answer: 1,
+        explanation: "El alternador produce energía eléctrica, que se almacena en la batería."
+      },
+      {
+        chapter: "Capítulo 2: Los principios de la conducción",
+        page: 12,
+        question: "Si un accesorio eléctrico deja de funcionar, ¿qué conviene revisar primero?",
+        options: [
+          "La radio",
+          "Los neumáticos",
+          "Si se fundió un fusible",
+          "La alineación"
+        ],
+        answer: 2,
+        explanation: "El libro indica que lo primero es revisar si se ha fundido algún fusible."
+      },
+      {
+        chapter: "Capítulo 2: Los principios de la conducción",
+        page: 13,
+        question: "Si al conducir sientes un fuerte olor a gasolina, ¿qué debes hacer?",
+        options: [
+          "Ignorarlo si el auto sigue andando",
+          "Detenerte e investigar la causa",
+          "Abrir las ventanas y acelerar",
+          "Encender un cigarro fuera del vehículo"
+        ],
+        answer: 1,
+        explanation: "El libro recomienda detenerse para investigar la causa y prevenir el riesgo de incendio."
+      },
+      {
+        chapter: "Capítulo 2: Los principios de la conducción",
+        page: 13,
+        question: "Al cargar gasolina, ¿qué acción indica expresamente el libro que no debes realizar?",
+        options: [
+          "Apagar el motor",
+          "Hablar por celular",
+          "Usar el octanaje indicado",
+          "Evitar inhalar vapores"
+        ],
+        answer: 1,
+        explanation: "El material incluye entre las recomendaciones no hablar por celular."
+      },
+      {
+        chapter: "Capítulo 2: Los principios de la conducción",
+        page: 13,
+        question: "En el indicador de combustible, la letra E significa:",
+        options: [
+          "Encendido",
+          "Empty o vacío",
+          "Emergency",
+          "Especial"
+        ],
+        answer: 1,
+        explanation: "El libro aclara que E significa Empty, es decir, vacío."
+      },
+      {
+        chapter: "Capítulo 2: Los principios de la conducción",
+        page: 13,
+        question: "¿Cuál es la misión del sistema de refrigeración?",
+        options: [
+          "Aumentar el octanaje",
+          "Enfriar el motor y mantener temperatura adecuada",
+          "Reducir la altura del vehículo",
+          "Fijar la dirección"
+        ],
+        answer: 1,
+        explanation: "El sistema de refrigeración enfría el motor para mantener la temperatura adecuada."
+      },
+      {
+        chapter: "Capítulo 2: Los principios de la conducción",
+        page: 14,
+        question: "¿Qué gas venenoso, incoloro e inodoro se menciona en el sistema de escape?",
+        options: [
+          "Oxígeno",
+          "Dióxido de carbono",
+          "Monóxido de carbono",
+          "Nitrógeno"
+        ],
+        answer: 2,
+        explanation: "El libro advierte sobre el monóxido de carbono en los gases de escape."
+      },
+      {
+        chapter: "Capítulo 2: Los principios de la conducción",
+        page: 14,
+        question: "¿Cuáles son los primeros síntomas de intoxicación por monóxido de carbono que menciona el libro?",
+        options: [
+          "Fiebre y tos",
+          "Dolor de cabeza y vómitos",
+          "Dolor de estómago y sueño",
+          "Sudoración y sed"
+        ],
+        answer: 1,
+        explanation: "Los primeros síntomas mencionados son dolor de cabeza y vómitos."
+      },
+      {
+        chapter: "Capítulo 2: Los principios de la conducción",
+        page: 14,
+        question: "¿Qué efecto tiene conducir presionando el embrague durante más tiempo del necesario?",
+        options: [
+          "Aumenta el control del vehículo",
+          "Reduce el control sobre el vehículo",
+          "Mejora el frenado ABS",
+          "Alarga la vida de los neumáticos"
+        ],
+        answer: 1,
+        explanation: "El libro indica que ello reduce el control sobre el vehículo."
+      },
+      {
+        chapter: "Capítulo 2: Los principios de la conducción",
+        page: 15,
+        question: "¿Qué permite la caja de cambios, además de controlar marchas?",
+        options: [
+          "Cambiar la pintura del auto",
+          "Optimizar el uso de combustible",
+          "Activar el ABS",
+          "Evitar toda vibración"
+        ],
+        answer: 1,
+        explanation: "Cada marcha se usa en cierto rango de velocidades, lo que ayuda a optimizar combustible."
+      },
+      {
+        chapter: "Capítulo 2: Los principios de la conducción",
+        page: 15,
+        question: "¿Qué sistema transmite el movimiento del volante hacia las ruedas?",
+        options: [
+          "Suspensión",
+          "Dirección",
+          "Escape",
+          "Transmisión secundaria"
+        ],
+        answer: 1,
+        explanation: "El sistema de dirección se encarga de transmitir el movimiento del volante a las ruedas."
+      },
+      {
+        chapter: "Capítulo 2: Los principios de la conducción",
+        page: 15,
+        question: "¿Cuál de estas puede ser una señal de defecto en la dirección?",
+        options: [
+          "Dirección pesada",
+          "Menor consumo de combustible",
+          "Mayor brillo de luces",
+          "Menor temperatura del motor"
+        ],
+        answer: 0,
+        explanation: "El libro menciona sentir la dirección pesada como posible indicio de defecto."
+      },
+      {
+        chapter: "Capítulo 2: Los principios de la conducción",
+        page: 15,
+        question: "¿Qué garantizan la suspensión y la amortiguación en conjunto?",
+        options: [
+          "Solo el diseño exterior",
+          "Estabilidad y contacto de los neumáticos con la calzada",
+          "Solo la potencia del motor",
+          "La recarga de la batería"
+        ],
+        answer: 1,
+        explanation: "Estos sistemas mantienen el contacto con la calzada y ayudan a la estabilidad."
+      },
+      {
+        chapter: "Capítulo 2: Los principios de la conducción",
+        page: 16,
+        question: "¿Qué puede ocurrir con unos amortiguadores en mal estado?",
+        options: [
+          "Disminuye la distancia de frenado",
+          "Aumenta la distancia de frenado",
+          "Se mejora el confort",
+          "Se evita la fatiga"
+        ],
+        answer: 1,
+        explanation: "El libro advierte que unos amortiguadores en mal estado aumentan la distancia de frenado."
+      },
+      {
+        chapter: "Capítulo 2: Los principios de la conducción",
+        page: 16,
+        question: "¿Cuántos sistemas de frenos independientes describe el libro para los vehículos?",
+        options: [
+          "Uno",
+          "Dos",
+          "Tres",
+          "Cuatro"
+        ],
+        answer: 1,
+        explanation: "El texto indica que todos los vehículos tienen dos sistemas de frenos independientes."
+      },
+      {
+        chapter: "Capítulo 2: Los principios de la conducción",
+        page: 16,
+        question: "¿Sobre qué ruedas actúa generalmente el freno de estacionamiento?",
+        options: [
+          "Solo delanteras",
+          "Solo traseras",
+          "Las cuatro",
+          "Solo una rueda"
+        ],
+        answer: 1,
+        explanation: "El freno de estacionamiento suele actuar sobre las ruedas traseras."
+      },
+
+      {
+        chapter: "Capítulo 5: Las y los usuarios vulnerables",
+        page: 68,
+        question: "¿Qué grupo menciona el libro como especialmente vulnerable en las vías públicas?",
+        options: [
+          "Solo automovilistas",
+          "Solo camiones",
+          "Niñas y niños, peatones, ciclistas y motociclistas, entre otros",
+          "Solo transporte público"
+        ],
+        answer: 2,
+        explanation: "El capítulo identifica varios usuarios vulnerables: peatones, niñas y niños, ciclistas, motociclistas, entre otros."
+      },
+      {
+        chapter: "Capítulo 5: Las y los usuarios vulnerables",
+        page: 68,
+        question: "¿Qué porcentaje aproximado de los siniestros representan los atropellos en Chile, según esta sección?",
+        options: [
+          "5%",
+          "15%",
+          "28%",
+          "40%"
+        ],
+        answer: 1,
+        explanation: "El texto señala que los atropellos representan aproximadamente el 15% de los siniestros."
+      },
+      {
+        chapter: "Capítulo 5: Las y los usuarios vulnerables",
+        page: 68,
+        question: "¿Qué se entiende por “zona de incertidumbre” de las y los peatones?",
+        options: [
+          "La zona donde está prohibido caminar",
+          "El espacio que los rodea cuando circulan por la vía",
+          "La distancia entre vereda y semáforo",
+          "El punto exacto del atropello"
+        ],
+        answer: 1,
+        explanation: "El libro usa ese concepto para describir el espacio que rodea al peatón y donde su conducta puede ser menos predecible."
+      },
+      {
+        chapter: "Capítulo 5: Las y los usuarios vulnerables",
+        page: 68,
+        question: "Si conduces por la pista izquierda y en la derecha hay un vehículo detenido antes de un paso de cebra, ¿qué debes hacer?",
+        options: [
+          "Aumentar la velocidad para cruzar primero",
+          "Disminuir velocidad y prepararte para detenerte",
+          "Tocar la bocina y seguir",
+          "Virar a la izquierda"
+        ],
+        answer: 1,
+        explanation: "Podría haber peatones cruzando; por eso el libro ordena reducir velocidad y prepararse para detenerse."
+      },
+      {
+        chapter: "Capítulo 5: Las y los usuarios vulnerables",
+        page: 68,
+        question: "Al pasar cerca de un bus detenido en una parada, ¿qué precaución recomienda el libro?",
+        options: [
+          "Acelerar para evitar congestión",
+          "Disminuir la velocidad por posible aparición sorpresiva de peatones",
+          "Adelantar por la vereda",
+          "Usar luces altas"
+        ],
+        answer: 1,
+        explanation: "El libro advierte que un peatón podría aparecer sorpresivamente delante o detrás del bus."
+      },
+      {
+        chapter: "Capítulo 5: Las y los usuarios vulnerables",
+        page: 69,
+        question: "¿Qué dificultad puede tener una persona mayor al cruzar una calle?",
+        options: [
+          "Siempre calcula mejor la velocidad",
+          "Puede requerir más tiempo para cruzar",
+          "Ve mejor los colores del semáforo",
+          "No tiene problemas de orientación"
+        ],
+        answer: 1,
+        explanation: "El texto indica que una persona mayor puede necesitar más tiempo para cruzar."
+      },
+      {
+        chapter: "Capítulo 5: Las y los usuarios vulnerables",
+        page: 69,
+        question: "Según el libro, una persona mayor puede necesitar cuántos segundos más que una persona joven para cruzar una calle de 16 metros de ancho?",
+        options: [
+          "1 segundo más",
+          "2 segundos más",
+          "4 segundos más",
+          "10 segundos más"
+        ],
+        answer: 2,
+        explanation: "El libro indica que puede necesitar 4 segundos más."
+      },
+      {
+        chapter: "Capítulo 5: Las y los usuarios vulnerables",
+        page: 69,
+        question: "¿Cómo debe comportarse una persona conductora ante peatones mayores o en situación de discapacidad?",
+        options: [
+          "Suponiendo que siempre oirán el vehículo",
+          "Con cuidado, consideración y dándoles tiempo suficiente",
+          "Acelerando para no bloquear la vía",
+          "Señalizando con bocina de forma insistente"
+        ],
+        answer: 1,
+        explanation: "El libro pide cuidado, baja velocidad y consideración, sin asumir que pueden oír el vehículo."
+      },
+      {
+        chapter: "Capítulo 5: Las y los usuarios vulnerables",
+        page: 70,
+        question: "¿Qué característica del desarrollo infantil destaca el libro respecto del tránsito?",
+        options: [
+          "Tienen plena capacidad para juzgar velocidades",
+          "La vista está completamente desarrollada desde los 5 años",
+          "Tienen dificultad para juzgar distancia y velocidad",
+          "Siempre detectan vehículos detrás de otros autos"
+        ],
+        answer: 2,
+        explanation: "El texto explica que niñas y niños tienen dificultad para estimar distancia y velocidad."
+      },
+      {
+        chapter: "Capítulo 5: Las y los usuarios vulnerables",
+        page: 70,
+        question: "¿Entre qué edades comienza a actuar con mayor seguridad en el tránsito una niña o niño, según el libro?",
+        options: [
+          "Entre 3 y 5 años",
+          "Entre 6 y 8 años",
+          "Entre 9 y 12 años",
+          "Desde los 15 años"
+        ],
+        answer: 2,
+        explanation: "El libro señala que comienzan a actuar con seguridad entre los 9 y 12 años."
+      },
+      {
+        chapter: "Capítulo 5: Las y los usuarios vulnerables",
+        page: 71,
+        question: "¿Por qué debes tener especial cuidado con las motocicletas en intersecciones?",
+        options: [
+          "Porque siempre van más lento que los autos",
+          "Porque suelen ser grandes y fáciles de ver",
+          "Porque pueden ir a altas velocidades y ser difíciles de percibir a tiempo",
+          "Porque tienen preferencia absoluta"
+        ],
+        answer: 2,
+        explanation: "El libro advierte que, por su tamaño y velocidad, a veces resultan difíciles de percibir."
+      },
+      {
+        chapter: "Capítulo 5: Las y los usuarios vulnerables",
+        page: 71,
+        question: "¿Qué reduce hasta tres veces la probabilidad de sufrir lesiones en la cabeza en ciclistas, según el texto?",
+        options: [
+          "La ropa reflectante",
+          "El casco",
+          "La campanilla",
+          "El timbre delantero"
+        ],
+        answer: 1,
+        explanation: "El casco es señalado como el principal elemento de seguridad de las y los ciclistas."
+      },
+      {
+        chapter: "Capítulo 5: Las y los usuarios vulnerables",
+        page: 71,
+        question: "¿Qué espacio lateral mínimo debes dejar al pasar con tu vehículo cerca de una persona ciclista?",
+        options: [
+          "50 centímetros",
+          "1 metro",
+          "1,5 metros",
+          "2,5 metros"
+        ],
+        answer: 2,
+        explanation: "La normativa indicada por el libro exige dejar al menos 1,5 metros."
+      },
+      {
+        chapter: "Capítulo 5: Las y los usuarios vulnerables",
+        page: 72,
+        question: "¿Qué recuerda el libro sobre las ciclovías respecto de vehículos motorizados?",
+        options: [
+          "Se pueden usar para detenerse brevemente",
+          "Se pueden usar cuando no hay bicicletas",
+          "No puedes circular, detenerte ni estacionar en ellas",
+          "Se pueden usar de noche"
+        ],
+        answer: 2,
+        explanation: "El texto es claro: un vehículo motorizado no puede circular, detenerse ni estacionarse en ciclovías."
+      },
+      {
+        chapter: "Capítulo 5: Las y los usuarios vulnerables",
+        page: 72,
+        question: "Si vas a abrir la puerta del auto cerca de una ciclovía, ¿qué debes hacer antes?",
+        options: [
+          "Acelerar el motor",
+          "Mirar si viene una persona ciclista",
+          "Encender luces altas",
+          "Mover el volante a la izquierda"
+        ],
+        answer: 1,
+        explanation: "El libro indica que primero debes mirar si viene una persona ciclista antes de abrir la puerta."
+      },
+
+      {
+        chapter: "Capítulo 6: Normas de circulación",
+        page: 93,
+        question: "Al efectuar un giro a la izquierda y encontrarte con otro vehículo que viene en sentido contrario y también girará a la izquierda, ¿qué aconseja el libro?",
+        options: [
+          "Acelerar para pasar primero",
+          "Mantener contacto visual y observar también detrás del propio vehículo",
+          "Virar sin señalizar",
+          "Detenerse en medio del cruce"
+        ],
+        answer: 1,
+        explanation: "El texto recomienda mantener contacto visual y vigilar también lo que sucede detrás del propio vehículo."
+      },
+      {
+        chapter: "Capítulo 6: Normas de circulación",
+        page: 93,
+        question: "¿En qué situación conviene renunciar a virar a la izquierda, según el libro?",
+        options: [
+          "Cuando la vía es ancha",
+          "Cuando la vía hacia la que deseas virar está cerca de una curva con escasa visibilidad",
+          "Cuando hay semáforo en verde",
+          "Cuando conduces en zona urbana"
+        ],
+        answer: 1,
+        explanation: "El libro señala que si la vía a la que quieres entrar está cerca de una curva con poca visibilidad, conviene no virar."
+      },
+      {
+        chapter: "Capítulo 6: Normas de circulación",
+        page: 94,
+        question: "¿Qué es un viraje en U?",
+        options: [
+          "Una detención parcial en curva",
+          "Una maniobra de 90 grados a la derecha",
+          "Una maniobra de 180 grados para tomar el sentido contrario",
+          "Un adelantamiento por la derecha"
+        ],
+        answer: 2,
+        explanation: "El libro define el viraje en U como una maniobra de 180°."
+      },
+      {
+        chapter: "Capítulo 6: Normas de circulación",
+        page: 94,
+        question: "Antes de iniciar un viraje en U, ¿qué debes hacer?",
+        options: [
+          "Usar los espejos, señalizar y asegurarte de tener visibilidad y espacio",
+          "Aumentar la velocidad",
+          "Poner luces altas y tocar bocina",
+          "Ubicarte en la berma"
+        ],
+        answer: 0,
+        explanation: "El libro exige cautela, uso de espejos, señalización y comprobar visibilidad y espacio."
+      },
+      {
+        chapter: "Capítulo 6: Normas de circulación",
+        page: 94,
+        question: "¿Dónde no debes virar en U, según el recuadro del libro?",
+        options: [
+          "En intersecciones, pasos peatonales y a menos de 200 metros de curva, cima o cruce ferroviario",
+          "Solo en autopistas",
+          "Solo cuando llueve",
+          "Únicamente en calles de tierra"
+        ],
+        answer: 0,
+        explanation: "El libro prohíbe el viraje en U en varios lugares, incluyendo intersecciones, pasos peatonales y proximidad de curva, cima o cruce ferroviario."
+      },
+      {
+        chapter: "Capítulo 6: Normas de circulación",
+        page: 95,
+        question: "¿Cuándo puedes ingresar a una pista reservada para transporte público?",
+        options: [
+          "Siempre que esté vacía",
+          "Solo cuando la segregación sea discontinua y sea estrictamente necesario para virar",
+          "En cualquier horario",
+          "Cuando lleves pasajeros"
+        ],
+        answer: 1,
+        explanation: "El texto permite el ingreso únicamente en ciertos puntos y cuando sea estrictamente necesario para virar."
+      },
+      {
+        chapter: "Capítulo 6: Normas de circulación",
+        page: 95,
+        question: "¿Qué indica el libro sobre las ciclovías?",
+        options: [
+          "Pueden ser utilizadas por autos por breves segundos",
+          "Solo sirven de noche",
+          "No pueden ser utilizadas por otros vehículos",
+          "Se usan como estacionamiento temporal"
+        ],
+        answer: 2,
+        explanation: "Las ciclovías no pueden ser utilizadas por otros vehículos."
+      },
+      {
+        chapter: "Capítulo 6: Normas de circulación",
+        page: 96,
+        question: "A 50 km/h y con pavimento seco y bueno, ¿cuántos metros se necesitan aproximadamente para detenerse?",
+        options: [
+          "10 metros",
+          "25 metros",
+          "50 metros",
+          "80 metros"
+        ],
+        answer: 1,
+        explanation: "El libro indica unos 25 metros."
+      },
+      {
+        chapter: "Capítulo 6: Normas de circulación",
+        page: 96,
+        question: "Si aumentas la velocidad a 100 km/h, ¿cuál es la distancia de detención aproximada señalada por el libro?",
+        options: [
+          "40 metros",
+          "60 metros",
+          "80 metros",
+          "120 metros"
+        ],
+        answer: 2,
+        explanation: "A 100 km/h, el libro habla de unos 80 metros."
+      },
+      {
+        chapter: "Capítulo 6: Normas de circulación",
+        page: 96,
+        question: "¿Cuál es la velocidad máxima permitida en zona urbana, según el libro?",
+        options: [
+          "30 km/h",
+          "40 km/h",
+          "50 km/h",
+          "60 km/h"
+        ],
+        answer: 2,
+        explanation: "La velocidad máxima urbana indicada es 50 km/h."
+      },
+      {
+        chapter: "Capítulo 6: Normas de circulación",
+        page: 96,
+        question: "En zona no urbana con una sola pista por sentido, ¿cuál es la velocidad máxima para vehículos livianos?",
+        options: [
+          "80 km/h",
+          "90 km/h",
+          "100 km/h",
+          "120 km/h"
+        ],
+        answer: 2,
+        explanation: "El libro fija 100 km/h para vehículos livianos en esa condición."
+      },
+      {
+        chapter: "Capítulo 6: Normas de circulación",
+        page: 96,
+        question: "En una vía no urbana con dos o más pistas en el mismo sentido, ¿a cuánto sube ese límite para vehículos livianos?",
+        options: [
+          "100 km/h",
+          "110 km/h",
+          "120 km/h",
+          "130 km/h"
+        ],
+        answer: 2,
+        explanation: "Cuando hay dos o más pistas en un mismo sentido, el límite sube a 120 km/h."
+      },
+      {
+        chapter: "Capítulo 6: Normas de circulación",
+        page: 96,
+        question: "¿Qué velocidad máxima no deben sobrepasar buses, camiones y vehículos de transporte escolar, según el libro?",
+        options: [
+          "70 km/h",
+          "80 km/h",
+          "90 km/h",
+          "100 km/h"
+        ],
+        answer: 2,
+        explanation: "El libro señala 90 km/h para buses, camiones y transporte escolar."
+      },
+      {
+        chapter: "Capítulo 6: Normas de circulación",
+        page: 97,
+        question: "¿A cuánto debes reducir tu velocidad al circular por las afueras de un colegio en horarios de entrada y salida?",
+        options: [
+          "No más de 20 km/h",
+          "No más de 30 km/h",
+          "No más de 40 km/h",
+          "No más de 50 km/h"
+        ],
+        answer: 1,
+        explanation: "El libro indica expresamente no más de 30 km/h."
+      },
+      {
+        chapter: "Capítulo 6: Normas de circulación",
+        page: 97,
+        question: "¿Qué significa conducción a la defensiva según el recuadro del libro?",
+        options: [
+          "Confiar en la reacción de los demás",
+          "Conducir rápido para salir del riesgo",
+          "Conducir con precaución, distancia, planificación y frenado oportuno",
+          "Usar la bocina antes que el freno"
+        ],
+        answer: 2,
+        explanation: "El recuadro la relaciona con precaución, desconfianza, distancia de seguridad, planificación y frenado a tiempo."
+      },
+      {
+        chapter: "Capítulo 6: Normas de circulación",
+        page: 98,
+        question: "¿Qué recomienda el libro antes de llegar a una curva?",
+        options: [
+          "Acelerar para salir más rápido",
+          "Disminuir la velocidad antes de entrar",
+          "Conducir por la inercia",
+          "Mirar solo el capó"
+        ],
+        answer: 1,
+        explanation: "Se debe bajar la velocidad antes de la curva y luego acelerar gradualmente al salir."
+      },
+      {
+        chapter: "Capítulo 6: Normas de circulación",
+        page: 99,
+        question: "Si un vehículo viene en sentido contrario por tu lado de la calzada, ¿qué recomienda el libro como medida principal?",
+        options: [
+          "Irte hacia el lado izquierdo",
+          "Frenar fuerte, hacer señales y moverte a la derecha",
+          "Mantener la velocidad",
+          "Cerrar los ojos y tocar la bocina"
+        ],
+        answer: 1,
+        explanation: "El libro dice frenar enérgicamente, hacer señales y tratar de moverse a la derecha."
+      },
+      {
+        chapter: "Capítulo 6: Normas de circulación",
+        page: 99,
+        question: "En vías estrechas, ¿dónde conviene mantenerse para reducir riesgos en encuentros?",
+        options: [
+          "Lo más cerca del eje",
+          "Lo más cerca del borde derecho posible",
+          "En el centro exacto de la pista",
+          "Pegado a la berma izquierda"
+        ],
+        answer: 1,
+        explanation: "El libro recomienda mantenerse tan cerca del borde derecho como sea posible."
+      },
+      {
+        chapter: "Capítulo 6: Normas de circulación",
+        page: 100,
+        question: "Según el ejemplo del libro, ¿qué ganas si aumentas de 60 km/h a 80 km/h en 10 kilómetros?",
+        options: [
+          "30 segundos",
+          "1 minuto",
+          "2 minutos y 30 segundos",
+          "5 minutos"
+        ],
+        answer: 2,
+        explanation: "El cuadro del libro usa ese ejemplo para mostrar que la ganancia de tiempo es pequeña frente a la pérdida de seguridad."
+      },
+      {
+        chapter: "Capítulo 6: Normas de circulación",
+        page: 101,
+        question: "Antes de adelantar, ¿qué debes verificar mirando hacia atrás y los espejos?",
+        options: [
+          "Si alguien ya empezó a adelantarte",
+          "Si tienes combustible suficiente",
+          "Si el auto tiene radio",
+          "Si las ruedas están alineadas"
+        ],
+        answer: 0,
+        explanation: "El libro indica mirar espejos y sobre el hombro para comprobar que nadie ya inició la maniobra."
+      },
+      {
+        chapter: "Capítulo 6: Normas de circulación",
+        page: 102,
+        question: "Durante el adelantamiento, ¿qué debes hacer si aparece un vehículo en sentido contrario o sientes inseguridad?",
+        options: [
+          "Terminar igual la maniobra",
+          "Interrumpir el adelantamiento",
+          "Usar bocina continuamente",
+          "Acelerar al máximo sin mirar"
+        ],
+        answer: 1,
+        explanation: "El texto señala que, si aparece peligro o inseguridad, debes interrumpir la maniobra."
+      },
+      {
+        chapter: "Capítulo 6: Normas de circulación",
+        page: 103,
+        question: "¿Por qué lado deben efectuarse siempre los adelantamientos?",
+        options: [
+          "Por la berma",
+          "Por la derecha",
+          "Por la izquierda",
+          "Por cualquier lado"
+        ],
+        answer: 2,
+        explanation: "Las reglas del libro indican que los adelantamientos se hacen siempre por la izquierda."
+      },
+      {
+        chapter: "Capítulo 6: Normas de circulación",
+        page: 103,
+        question: "¿Cuándo puedes adelantar por la derecha, según las excepciones indicadas?",
+        options: [
+          "Siempre que la pista esté vacía",
+          "Cuando vas fuera de la calzada",
+          "Cuando el vehículo alcanzado va a virar a la izquierda o en vía urbana de tres o más pistas en un mismo sentido",
+          "Solo en carreteras rurales"
+        ],
+        answer: 2,
+        explanation: "El libro contempla esas dos excepciones específicas."
+      },
+      {
+        chapter: "Capítulo 6: Normas de circulación",
+        page: 104,
+        question: "Al estacionar en la vía pública, salvo autorización distinta, ¿cómo debe quedar el vehículo respecto de la cuneta?",
+        options: [
+          "Diagonal a 1 metro",
+          "Paralelo a no más de 30 cm",
+          "Perpendicular a 50 cm",
+          "Sobre la acera"
+        ],
+        answer: 1,
+        explanation: "La regla indicada es estacionar en forma paralela a la cuneta y a no más de 30 cm."
+      },
+      {
+        chapter: "Capítulo 6: Normas de circulación",
+        page: 104,
+        question: "¿Qué no debes dejar dentro del vehículo al estacionar, según el libro?",
+        options: [
+          "Documentos",
+          "Un paraguas",
+          "Niñas o niños pequeños ni animales",
+          "El cinturón puesto"
+        ],
+        answer: 2,
+        explanation: "El libro recuerda expresamente no dejar niñas o niños pequeños ni animales dentro del vehículo."
+      },
+      {
+        chapter: "Capítulo 6: Normas de circulación",
+        page: 105,
+        question: "¿A menos de cuántos metros de un grifo para incendios no debes estacionar?",
+        options: [
+          "3 metros",
+          "5 metros",
+          "10 metros",
+          "20 metros"
+        ],
+        answer: 1,
+        explanation: "La distancia mínima indicada es 5 metros."
+      },
+      {
+        chapter: "Capítulo 6: Normas de circulación",
+        page: 105,
+        question: "¿A menos de cuántos metros de una señal PARE o Ceda el Paso no debes estacionar?",
+        options: [
+          "5 metros",
+          "8 metros",
+          "10 metros",
+          "20 metros"
+        ],
+        answer: 2,
+        explanation: "El libro fija 10 metros respecto de esas señales."
+      },
+      {
+        chapter: "Capítulo 6: Normas de circulación",
+        page: 106,
+        question: "Cuando estaciones de noche en una vía sin alumbrado o con escasa visibilidad, ¿qué debes mantener encendido?",
+        options: [
+          "Solo las luces altas",
+          "Las luces de estacionamiento",
+          "Solo la luz interior",
+          "Nada, para no descargar la batería"
+        ],
+        answer: 1,
+        explanation: "El libro indica mantener encendidas las luces de estacionamiento."
+      },
+      {
+        chapter: "Capítulo 6: Normas de circulación",
+        page: 106,
+        question: "Si desciendes del vehículo tras una detención por emergencia, ¿qué elemento debes usar?",
+        options: [
+          "Casco de motociclista",
+          "Guantes reflectantes",
+          "Chaleco de alta visibilidad",
+          "Linterna frontal obligatoria"
+        ],
+        answer: 2,
+        explanation: "El texto exige chaleco de alta visibilidad al descender del vehículo en esa situación."
+      },
+      {
+        chapter: "Capítulo 6: Normas de circulación",
+        page: 107,
+        question: "Antes de cruzar un cruce ferroviario, ¿qué debes hacer aunque existan barreras o señales automáticas?",
+        options: [
+          "Confiar solo en el sistema",
+          "Detenerte, mirar en ambas direcciones y escuchar",
+          "Acelerar para pasar rápido",
+          "Encender luces altas"
+        ],
+        answer: 1,
+        explanation: "El libro es claro: detente siempre, mira y escucha antes de cruzar."
+      },
+      {
+        chapter: "Capítulo 6: Normas de circulación",
+        page: 107,
+        question: "¿Cuánta distancia puede necesitar un tren que marcha a 100 km/h para detenerse, según el libro?",
+        options: [
+          "100 a 200 metros",
+          "300 a 500 metros",
+          "800 a 1.000 metros",
+          "1.500 a 2.000 metros"
+        ],
+        answer: 2,
+        explanation: "El texto indica entre 800 y 1.000 metros."
+      },
+
+      {
+        chapter: "Capítulo 7: Conducción en circunstancias especiales",
+        page: 112,
+        question: "Si te adelantan de noche, ¿cómo debes ayudar según el libro?",
+        options: [
+          "Subiendo la velocidad",
+          "Conduciendo con luces altas tanto como sea posible y bajándolas cuando el vehículo quede oblicuo a tu izquierda",
+          "Encendiendo intermitentes de peligro",
+          "Frenando de golpe"
+        ],
+        answer: 1,
+        explanation: "El libro describe esa ayuda con las luces al ser adelantado en la oscuridad."
+      },
+      {
+        chapter: "Capítulo 7: Conducción en circunstancias especiales",
+        page: 112,
+        question: "Al estacionar en una vía pública sin alumbrado, ¿qué recomienda el libro para asegurarte de ser visible?",
+        options: [
+          "Apagar todo para ahorrar batería",
+          "Encender las luces de estacionamiento y, si quieres, también la iluminación interna",
+          "Poner solo los intermitentes izquierdos",
+          "Tocar la bocina cada minuto"
+        ],
+        answer: 1,
+        explanation: "Esa es la recomendación del libro para mejorar visibilidad al estacionarse sin alumbrado."
+      },
+      {
+        chapter: "Capítulo 7: Conducción en circunstancias especiales",
+        page: 113,
+        question: "¿Qué color tienen normalmente las luces que los vehículos proyectan hacia adelante?",
+        options: [
+          "Solo azules",
+          "Blancas o amarillas",
+          "Rojas o verdes",
+          "Solo rojas"
+        ],
+        answer: 1,
+        explanation: "El texto indica que hacia adelante son blancas o amarillas."
+      },
+      {
+        chapter: "Capítulo 7: Conducción en circunstancias especiales",
+        page: 113,
+        question: "¿De qué color son normalmente las luces proyectadas hacia atrás, salvo excepciones como retroceso?",
+        options: [
+          "Blancas",
+          "Azules",
+          "Rojas",
+          "Verdes"
+        ],
+        answer: 2,
+        explanation: "La regla general indicada es que hacia atrás son rojas."
+      },
+      {
+        chapter: "Capítulo 7: Conducción en circunstancias especiales",
+        page: 113,
+        question: "¿Qué efecto puede tener una carga pesada en la parte posterior del automóvil?",
+        options: [
+          "El volante se siente más liviano y el vehículo gira más de lo esperado",
+          "La distancia de frenado disminuye",
+          "El vehículo se vuelve más corto",
+          "Mejora la visibilidad delantera"
+        ],
+        answer: 0,
+        explanation: "El libro explica que con carga pesada atrás el volante se siente más liviano y el auto puede girar más."
+      },
+      {
+        chapter: "Capítulo 7: Conducción en circunstancias especiales",
+        page: 115,
+        question: "¿Cuándo deben poseer frenos los remolques, según el libro?",
+        options: [
+          "Siempre, aunque no tengan carga",
+          "Cuando su capacidad de carga supera los 750 kilogramos",
+          "Solo si circulan de noche",
+          "Solo en carretera"
+        ],
+        answer: 1,
+        explanation: "El libro indica esa exigencia desde los 750 kg de capacidad de carga."
+      },
+      {
+        chapter: "Capítulo 7: Conducción en circunstancias especiales",
+        page: 115,
+        question: "Antes de comenzar a conducir con remolque, ¿qué debes controlar?",
+        options: [
+          "Solo la radio del vehículo",
+          "Que el remolque esté bien enganchado y funcionen luces y frenos",
+          "Solo el color de la placa",
+          "Que la carga vaya sin amarras"
+        ],
+        answer: 1,
+        explanation: "El libro detalla revisar enganche, distribución de carga, conexiones, luces, frenos y más."
+      },
+      {
+        chapter: "Capítulo 7: Conducción en circunstancias especiales",
+        page: 117,
+        question: "En una autopista, ¿cuándo puedes detenerte?",
+        options: [
+          "Cuando quieras revisar el teléfono",
+          "Solo en emergencia o si te lo solicita Carabineros",
+          "Para recoger pasajeros",
+          "Para mirar el mapa"
+        ],
+        answer: 1,
+        explanation: "El libro solo admite detención por emergencia o por instrucción de Carabineros."
+      },
+      {
+        chapter: "Capítulo 7: Conducción en circunstancias especiales",
+        page: 117,
+        question: "Si tu vehículo falla en una autopista y no puedes salir, ¿dónde debes intentar ubicarte?",
+        options: [
+          "En la pista izquierda",
+          "Lo más lejos posible de la calzada, en la berma",
+          "En un túnel",
+          "En la mediana"
+        ],
+        answer: 1,
+        explanation: "El libro ordena detenerse en la berma lo más lejos posible de la calzada."
+      },
+      {
+        chapter: "Capítulo 7: Conducción en circunstancias especiales",
+        page: 117,
+        question: "¿Por qué el libro advierte sobre la conducción en autopistas largas y buenas?",
+        options: [
+          "Porque siempre hay barro",
+          "Porque puede volverse monótona, generar cansancio y hacerte subestimar la velocidad real",
+          "Porque no existen límites de velocidad",
+          "Porque no hay adelantamientos"
+        ],
+        answer: 1,
+        explanation: "El texto destaca el riesgo de monotonía, sueño y falsa percepción de menor velocidad."
+      },
+
+      {
+        chapter: "Capítulo 8: Informaciones importantes",
+        page: 144,
+        question: "¿Cuál de las siguientes se menciona como infracción grave en el listado mostrado?",
+        options: [
+          "No respetar el derecho preferente de paso de un peatón o de otra persona conductora",
+          "Usar limpiaparabrisas gastados",
+          "Lavar el auto en la casa",
+          "Circular con ventanas abiertas"
+        ],
+        answer: 0,
+        explanation: "Ese ejemplo aparece expresamente en el listado de infracciones."
+      },
+      {
+        chapter: "Capítulo 8: Informaciones importantes",
+        page: 144,
+        question: "¿Qué conducta se menciona como ejemplo de infracción menos grave?",
+        options: [
+          "Conducir marcha atrás salvo excepciones legales",
+          "Cruzar con luz roja",
+          "Conducir en estado de ebriedad",
+          "Falsificar la licencia"
+        ],
+        answer: 0,
+        explanation: "El libro menciona conducir marcha atrás, salvo excepciones, como ejemplo de infracción menos grave."
+      },
+      {
+        chapter: "Capítulo 8: Informaciones importantes",
+        page: 145,
+        question: "Si tu vehículo tiene frenos ABS y debes realizar una frenada fuerte, ¿qué debes hacer con el pedal?",
+        options: [
+          "Bombearlo muchas veces",
+          "Pisar enérgicamente y mantener la máxima presión hasta el final",
+          "Soltarlo por completo",
+          "Usar solo el freno de mano"
+        ],
+        answer: 1,
+        explanation: "Esa es la técnica indicada para frenos con ABS."
+      },
+      {
+        chapter: "Capítulo 8: Informaciones importantes",
+        page: 145,
+        question: "¿Qué sensación puede producir en el pedal el funcionamiento del ABS?",
+        options: [
+          "Silencio absoluto",
+          "Leve temblor",
+          "Aumento de temperatura visible",
+          "Bloqueo duro permanente"
+        ],
+        answer: 1,
+        explanation: "El libro advierte que se produce un leve temblor en el pedal y que no debes asustarte."
+      },
+      {
+        chapter: "Capítulo 8: Informaciones importantes",
+        page: 145,
+        question: "En un vehículo sin ABS, si las ruedas se bloquean durante una frenada fuerte, ¿qué debes hacer?",
+        options: [
+          "Pisar más fuerte aún",
+          "Reducir ligeramente la presión para recuperar adherencia",
+          "Apagar el motor",
+          "Virar en U"
+        ],
+        answer: 1,
+        explanation: "El texto indica reducir algo la presión hasta que dejen de patinar y se recupere adherencia."
+      },
+      {
+        chapter: "Capítulo 8: Informaciones importantes",
+        page: 146,
+        question: "Ante una falla total de frenos, ¿qué recomienda el libro como primera medida general?",
+        options: [
+          "Aumentar la velocidad",
+          "Circular lo más cerca posible del lado derecho de la calzada",
+          "Apagar todas las luces",
+          "Virar bruscamente a la izquierda"
+        ],
+        answer: 1,
+        explanation: "El procedimiento progresivo parte por circular lo más cerca posible del lado derecho."
+      },
+      {
+        chapter: "Capítulo 8: Informaciones importantes",
+        page: 146,
+        question: "Ante una falla total de frenos, ¿qué debes hacer con la caja de cambios tan pronto como sea posible?",
+        options: [
+          "Subir a la marcha más alta",
+          "Poner punto muerto",
+          "Reducir a cambios más bajos para que el motor frene",
+          "Apagar el velocímetro"
+        ],
+        answer: 2,
+        explanation: "El libro recomienda reducir cambios para usar el freno motor."
+      },
+      {
+        chapter: "Capítulo 8: Informaciones importantes",
+        page: 146,
+        question: "¿Cómo debe usarse el freno de mano ante una falla total de frenos?",
+        options: [
+          "De forma suave y progresiva",
+          "De golpe y al máximo",
+          "Nunca debe tocarse",
+          "Solo después de apagar el motor"
+        ],
+        answer: 0,
+        explanation: "El libro indica usarlo suave y progresivamente."
+      },
+      {
+        chapter: "Capítulo 8: Informaciones importantes",
+        page: 146,
+        question: "Si nada funciona ante una falla total de frenos, ¿qué opción recomienda el libro buscar?",
+        options: [
+          "Una calle angosta",
+          "Una pista de emergencia",
+          "Un estacionamiento subterráneo",
+          "Una ciclovía"
+        ],
+        answer: 1,
+        explanation: "La pista de emergencia es la alternativa recomendada si las maniobras previas no resultan."
+      },
+
+      {
+        chapter: "Anexo: Señales de tránsito verticales",
+        page: 150,
+        question: "¿Cuál es la finalidad principal de las señales reglamentarias?",
+        options: [
+          "Decorar la vía",
+          "Informar prioridades, prohibiciones, restricciones, obligaciones y autorizaciones",
+          "Medir la velocidad de los vehículos",
+          "Sustituir a Carabineros"
+        ],
+        answer: 1,
+        explanation: "El anexo señala esa finalidad para las señales reglamentarias."
+      },
+      {
+        chapter: "Anexo: Señales de tránsito verticales",
+        page: 150,
+        question: "¿Qué consecuencia tiene transgredir una señal reglamentaria, según el libro?",
+        options: [
+          "No tiene consecuencia legal",
+          "Constituye infracción a las normas de tránsito",
+          "Solo produce advertencia verbal",
+          "Solo aplica en caminos rurales"
+        ],
+        answer: 1,
+        explanation: "El libro indica que su transgresión constituye infracción a las normas de tránsito."
+      },
+      {
+        chapter: "Anexo: Señales de tránsito verticales",
+        page: 151,
+        question: "¿Cuál de estas señales aparece en el grupo mostrado en la página 151?",
+        options: [
+          "Velocidad máxima",
+          "Volcán activo",
+          "Zona sísmica",
+          "Puente peatonal histórico"
+        ],
+        answer: 0,
+        explanation: "En esa página aparece la señal de velocidad máxima, entre otras."
+      },
+      {
+        chapter: "Anexo: Señales de tránsito verticales",
+        page: 151,
+        question: "¿Qué señala la página 151 respecto de “Prohibido estacionar y detenerse”?",
+        options: [
+          "Que es una señal informativa turística",
+          "Que es una señal reglamentaria",
+          "Que solo se aplica a motocicletas",
+          "Que solo existe en zonas rurales"
+        ],
+        answer: 1,
+        explanation: "La señal aparece en el conjunto de señales reglamentarias."
+      },
+      {
+        chapter: "Anexo: Señales de tránsito verticales",
+        page: 152,
+        question: "¿Cuál de estas señales mostradas corresponde a una obligación o indicación reglamentaria?",
+        options: [
+          "Mantenga su derecha",
+          "Curva a la izquierda",
+          "Zona de derrumbes",
+          "Acantilado"
+        ],
+        answer: 0,
+        explanation: "“Mantenga su derecha” aparece en la lámina de señales reglamentarias."
+      },
+      {
+        chapter: "Anexo: Señales de tránsito verticales",
+        page: 152,
+        question: "¿Qué señal aparece indicada en la lámina como relacionada con cadenas?",
+        options: [
+          "Uso obligatorio de cadenas",
+          "Venta de cadenas",
+          "Revisión de cadenas",
+          "Carga de cadenas"
+        ],
+        answer: 0,
+        explanation: "En la lámina aparece la señal “Uso obligatorio de cadenas”."
+      },
+      {
+        chapter: "Anexo: Señales de tránsito verticales",
+        page: 153,
+        question: "¿Cómo denomina también el libro a las señales de advertencia de peligro?",
+        options: [
+          "Señales turísticas",
+          "Señales auxiliares",
+          "Señales preventivas",
+          "Señales nocturnas"
+        ],
+        answer: 2,
+        explanation: "El texto indica que suelen llamarse también señales preventivas."
+      },
+      {
+        chapter: "Anexo: Señales de tránsito verticales",
+        page: 153,
+        question: "¿Cuál es el propósito de las señales de advertencia de peligro?",
+        options: [
+          "Autorizar estacionamientos",
+          "Advertir riesgos o situaciones imprevistas en la vía o zonas adyacentes",
+          "Reemplazar semáforos",
+          "Solo orientar turistas"
+        ],
+        answer: 1,
+        explanation: "El anexo define esa finalidad para las señales de advertencia."
+      },
+      {
+        chapter: "Anexo: Señales de tránsito verticales",
+        page: 157,
+        question: "¿De qué color son las señales que informan servicios, según el libro?",
+        options: [
+          "Rojas",
+          "Azules",
+          "Negras",
+          "Naranjas"
+        ],
+        answer: 1,
+        explanation: "La página 157 señala que las señales de servicios son de color azul."
+      },
+      {
+        chapter: "Anexo: Señales de tránsito verticales",
+        page: 157,
+        question: "¿De qué color son las señales referidas a lugares turísticos o recreacionales?",
+        options: [
+          "Café",
+          "Blanco",
+          "Rojo",
+          "Verde"
+        ],
+        answer: 0,
+        explanation: "El libro indica que son de color café."
+      },
+      {
+        chapter: "Anexo: Señales de tránsito verticales",
+        page: 158,
+        question: "¿Qué señal aparece como típica de autopistas en la lámina correspondiente?",
+        options: [
+          "Inicio de autopista",
+          "Cruce de animales",
+          "Zona escolar",
+          "Paso de bicicletas"
+        ],
+        answer: 0,
+        explanation: "La página 158 muestra varias señales típicas de autopistas, entre ellas “Inicio de autopista”."
+      },
+      {
+        chapter: "Anexo: Señales de tránsito verticales",
+        page: 158,
+        question: "¿Qué otra señal informativa muestra el libro en esa misma página?",
+        options: [
+          "Estacionamiento permitido",
+          "PARE",
+          "No adelantar",
+          "No virar en U"
+        ],
+        answer: 0,
+        explanation: "“Estacionamiento permitido” aparece en el conjunto de señales informativas."
+      },
+      {
+        chapter: "Anexo: Señales de tránsito verticales",
+        page: 159,
+        question: "¿Qué señal asociada a micromovilidad aparece en la página 159?",
+        options: [
+          "Zona 30",
+          "Solo buses",
+          "Puente angosto",
+          "No peatones"
+        ],
+        answer: 0,
+        explanation: "La lámina incluye “Zona 30”, junto con otras señales relacionadas con ciclos."
+      },
+      {
+        chapter: "Anexo: Señales de tránsito verticales",
+        page: 160,
+        question: "¿De qué color se caracterizan las señales transitorias cuando se realizan trabajos en la vía?",
+        options: [
+          "Verde",
+          "Azul",
+          "Naranja",
+          "Negro"
+        ],
+        answer: 2,
+        explanation: "El libro indica que las señales transitorias se caracterizan por ser de color naranja."
+      },
+      {
+        chapter: "Anexo: Señales de tránsito verticales",
+        page: 160,
+        question: "¿Qué excepción de color menciona el libro respecto de las señales por trabajos en la vía?",
+        options: [
+          "Todas son azules al inicio",
+          "La primera señal que advierte trabajos es amarilla",
+          "La última es roja",
+          "La de banderero es verde"
+        ],
+        answer: 1,
+        explanation: "El anexo aclara que solo la señal que advierte inicialmente la presencia de trabajos es amarilla."
+      }
+    ];
+
+    const playerEl = document.getElementById("player");
+    const startBtn = document.getElementById("startBtn");
+    const shuffleBtn = document.getElementById("shuffleBtn");
+    const resetBtn = document.getElementById("resetBtn");
+
+    const currentIndexEl = document.getElementById("currentIndex");
+    const totalQuestionsEl = document.getElementById("totalQuestions");
+    const scoreEl = document.getElementById("score");
+    const wrongEl = document.getElementById("wrong");
+    const playerNameLabel = document.getElementById("playerNameLabel");
+    const timerEl = document.getElementById("timer");
+    const progressBar = document.getElementById("progressBar");
+
+    const gameSection = document.getElementById("gameSection");
+    const introBox = document.getElementById("introBox");
+    const chapterTag = document.getElementById("chapterTag");
+    const pageTag = document.getElementById("pageTag");
+    const questionText = document.getElementById("questionText");
+    const optionsEl = document.getElementById("options");
+    const feedbackEl = document.getElementById("feedback");
+    const nextBtn = document.getElementById("nextBtn");
+    const finalResult = document.getElementById("finalResult");
+    const savedResults = document.getElementById("savedResults");
+
+    let questions = [];
+    let current = 0;
+    let score = 0;
+    let wrong = 0;
+    let playerName = "";
+    let answered = false;
+    let randomOrder = false;
+    let startTime = null;
+    let elapsedSeconds = 0;
+    let timerInterval = null;
+
+    function shuffleArray(arr){
+      const clone = [...arr];
+      for(let i = clone.length - 1; i > 0; i--){
+        const j = Math.floor(Math.random() * (i + 1));
+        [clone[i], clone[j]] = [clone[j], clone[i]];
+      }
+      return clone;
+    }
+
+    function formatTime(totalSeconds){
+      const mins = Math.floor(totalSeconds / 60).toString().padStart(2, "0");
+      const secs = (totalSeconds % 60).toString().padStart(2, "0");
+      return `${mins}:${secs}`;
+    }
+
+    function updateTimer(){
+      if(!startTime) return;
+      elapsedSeconds = Math.floor((Date.now() - startTime) / 1000);
+      timerEl.textContent = formatTime(elapsedSeconds);
+    }
+
+    function startTimer(){
+      startTime = Date.now();
+      elapsedSeconds = 0;
+      timerEl.textContent = "00:00";
+      clearInterval(timerInterval);
+      timerInterval = setInterval(updateTimer, 1000);
+    }
+
+    function stopTimer(){
+      clearInterval(timerInterval);
+      updateTimer();
+    }
+
+    function updateStats(){
+      currentIndexEl.textContent = Math.min(current + 1, questions.length);
+      totalQuestionsEl.textContent = questions.length;
+      scoreEl.textContent = score;
+      wrongEl.textContent = wrong;
+      progressBar.style.width = `${(current / questions.length) * 100}%`;
+    }
+
+    function renderQuestion(){
+      answered = false;
+      const q = questions[current];
+
+      updateStats();
+      chapterTag.textContent = q.chapter;
+      pageTag.textContent = `Página ${q.page}`;
+      questionText.textContent = q.question;
+      optionsEl.innerHTML = "";
+      feedbackEl.style.display = "none";
+      feedbackEl.className = "feedback";
+      feedbackEl.innerHTML = "";
+      nextBtn.classList.add("hidden");
+      finalResult.classList.add("hidden");
+      finalResult.innerHTML = "";
+
+      q.options.forEach((option, index) => {
+        const btn = document.createElement("button");
+        btn.className = "option-btn";
+        btn.textContent = option;
+        btn.type = "button";
+        btn.addEventListener("click", () => answerQuestion(index));
+        optionsEl.appendChild(btn);
+      });
+
+      progressBar.style.width = `${(current / questions.length) * 100}%`;
+    }
+
+    function answerQuestion(selectedIndex){
+      if(answered) return;
+      answered = true;
+
+      const q = questions[current];
+      const buttons = [...optionsEl.querySelectorAll("button")];
+      buttons.forEach(btn => btn.disabled = true);
+
+      if(selectedIndex === q.answer){
+        score++;
+        buttons[selectedIndex].classList.add("correct");
+        feedbackEl.classList.add("ok");
+        feedbackEl.innerHTML = `
+          <div class="success">Respuesta correcta.</div>
+          <div>${q.explanation}</div>
+          <div class="small" style="margin-top:8px;"><strong>Referencia:</strong> ${q.chapter} — página ${q.page}</div>
+        `;
+      } else {
+        wrong++;
+        buttons[selectedIndex].classList.add("wrong");
+        buttons[q.answer].classList.add("correct");
+        feedbackEl.classList.add("bad");
+        feedbackEl.innerHTML = `
+          <div class="danger">Respuesta incorrecta.</div>
+          <div>${q.explanation}</div>
+          <div class="small" style="margin-top:8px;"><strong>Respuesta correcta:</strong> ${q.options[q.answer]}</div>
+          <div class="small" style="margin-top:8px;"><strong>Referencia:</strong> ${q.chapter} — página ${q.page}</div>
+        `;
+      }
+
+      feedbackEl.style.display = "block";
+      nextBtn.classList.remove("hidden");
+      updateStats();
+      progressBar.style.width = `${((current + 1) / questions.length) * 100}%`;
+    }
+
+    function nextQuestion(){
+      if(!answered) return;
+      current++;
+      if(current < questions.length){
+        renderQuestion();
+      } else {
+        finishGame();
+      }
+    }
+
+    function finishGame(){
+      stopTimer();
+      updateStats();
+      progressBar.style.width = "100%";
+
+      const pct = Math.round((score / questions.length) * 100);
+      let levelMsg = "Necesitas seguir repasando.";
+      let cls = "danger";
+
+      if(pct >= 90){
+        levelMsg = "Excelente desempeño. Vas muy sólido para el examen.";
+        cls = "success";
+      } else if(pct >= 75){
+        levelMsg = "Muy buen resultado. Ya estás cerca de aprobar con seguridad.";
+        cls = "success";
+      } else if(pct >= 60){
+        levelMsg = "Buen avance, pero conviene reforzar normas y señales.";
+        cls = "warning";
+      }
+
+      finalResult.classList.remove("hidden");
+      finalResult.innerHTML = `
+        <h3>Resultado final</h3>
+        <p><strong>${playerName}</strong>, terminaste las ${questions.length} preguntas.</p>
+        <p>Correctas: <strong>${score}</strong> | Incorrectas: <strong>${wrong}</strong></p>
+        <p>Porcentaje: <strong>${pct}%</strong></p>
+        <p>Tiempo total: <strong>${formatTime(elapsedSeconds)}</strong></p>
+        <p class="${cls}">${levelMsg}</p>
+      `;
+
+      saveResult({
+        player: playerName,
+        score,
+        wrong,
+        total: questions.length,
+        pct,
+        timeSeconds: elapsedSeconds,
+        timeFormatted: formatTime(elapsedSeconds),
+        date: new Date().toLocaleString("es-CL"),
+        randomOrder
+      });
+
+      nextBtn.classList.add("hidden");
+    }
+
+    function startGame(){
+      playerName = playerEl.value.trim() || "Christopher";
+      questions = randomOrder ? shuffleArray(masterQuestions) : [...masterQuestions];
+      current = 0;
+      score = 0;
+      wrong = 0;
+      answered = false;
+
+      playerNameLabel.textContent = playerName;
+      introBox.classList.add("hidden");
+      gameSection.classList.remove("hidden");
+      startTimer();
+      renderQuestion();
+    }
+
+    function saveResult(result){
+      const existing = JSON.parse(localStorage.getItem("test_christopher_resultados") || "[]");
+      existing.push(result);
+      localStorage.setItem("test_christopher_resultados", JSON.stringify(existing));
+      renderSavedResults();
+    }
+
+    function renderSavedResults(){
+      const existing = JSON.parse(localStorage.getItem("test_christopher_resultados") || "[]");
+
+      if(!existing.length){
+        savedResults.innerHTML = "Aún no hay resultados guardados.";
+        return;
+      }
+
+      existing.sort((a,b) => {
+        if(b.pct !== a.pct) return b.pct - a.pct;
+        if(b.score !== a.score) return b.score - a.score;
+        return a.timeSeconds - b.timeSeconds;
+      });
+
+      savedResults.innerHTML = existing.slice(0,10).map((r, idx) => `
+        <div class="ranking-item">
+          <strong>#${idx + 1} ${r.player}</strong><br>
+          Puntaje: ${r.score}/${r.total} (${r.pct}%)<br>
+          Tiempo: ${r.timeFormatted}<br>
+          <span class="muted small">${r.date}${r.randomOrder ? " · orden aleatorio" : ""}</span>
+        </div>
+      `).join("");
+    }
+
+    shuffleBtn.addEventListener("click", () => {
+      randomOrder = !randomOrder;
+      shuffleBtn.textContent = randomOrder
+        ? "Orden aleatorio activado"
+        : "Activar / desactivar orden aleatorio";
+    });
+
+    startBtn.addEventListener("click", startGame);
+    nextBtn.addEventListener("click", nextQuestion);
+
+    resetBtn.addEventListener("click", () => {
+      localStorage.removeItem("test_christopher_resultados");
+      renderSavedResults();
+      alert("Historial local borrado.");
+    });
+
+    renderSavedResults();
+    totalQuestionsEl.textContent = masterQuestions.length;
+  </script>
+</body>
+</html>
